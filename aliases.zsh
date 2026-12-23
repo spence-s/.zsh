@@ -85,3 +85,7 @@ brewd() {
 	brew cleanup
 	echo "${GREEN}cleaning up homebrew finished in $((SECONDS - START)) seconds${ENDCOLOR}"
 }
+
+if [[ "$OSTYPE" == "darwin"* ]]; then
+  ssh-add --apple-load-keychain 2>/dev/null
+fi
