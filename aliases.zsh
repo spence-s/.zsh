@@ -95,7 +95,8 @@ _pi_quick() {
   local sys_prompt="$1"
   shift
   pi -p \
-    --provider openai-codex \
+    --provider openai \
+    --model gpt-6-luna \
     --no-tools \
     --no-session \
     --no-extensions \
