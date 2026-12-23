@@ -89,3 +89,44 @@ brewd() {
 if [[ "$OSTYPE" == "darwin"* ]]; then
   ssh-add --apple-load-keychain 2>/dev/null
 fi
+
+# Shared fast Pi runner (no tools, no saved session, minimal startup)
+_pi_quick() {
+  local sys_prompt="$1"
+  shift
+  pi -p \
+    --provider openai-codex \
+    --no-tools \
+    --no-session \
+    --no-extensions \
+    --no-mcp \
+    --no-skills \
+    --no-prompt-templates \
+    --no-themes \
+    --no-context-files \
+    --no-approve \
+    --offline \
+    --thinking off \
+    --system-prompt "$sys_prompt" \
+    "$*"
+}
+
+# 1. Fast one-off command Q&A
+ask() {
+  if [[ -z "$*" ]]; then
+    echo "Usage: ask <question about a command>"
+    return 1
+  fi
+  _pi_quick \
+    "You are a concise macOS zsh assistant. Return only the exact shell command or a brief 1-2 sentence explanation. No markdown code fences or conversational filler." \
+    "$*"
+}
+
+# 2. Explain & fix the last command you ran
+wtf() {
+  local last_exit=$?
+  local last_cmd=$(fc -ln -1 | sed 's/^[[:space:]]*//')
+  _pi_quick \
+    "You are a concise macOS zsh debugger. Given the last command and exit code, briefly explain what went wrong and provide the corrected command. No markdown fences." \
+    "Directory: $PWD | Exit code: $last_exit | Last command: $last_cmd"
+}
