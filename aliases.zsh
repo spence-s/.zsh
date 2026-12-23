@@ -13,7 +13,7 @@ alias pc=procs
 alias ncu="ncu -i"
 alias tx="rsync -avzu --exclude=node_modules --exclude=dist --exclude=.history"
 alias tf=terraform
-alias claude="nono run --profile claude -- claude"
+alias claude="nono run --profile ~/.config/nono/profiles/claude.json --allow-cwd -- claude"
 
 # Pull a project from the other computer over SSH into ~/Projects.
 # Use a generic SSH host alias configured in each computer's ~/.ssh/config
